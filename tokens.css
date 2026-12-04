@@ -1,0 +1,231 @@
+/* ==========================================================================
+   tokens.css — дизайн-токени проєкту (три рівні ієрархії)
+   Рівень 1: Primitive  → сирі значення
+   Рівень 2: Semantic   → ролі в інтерфейсі (тут відбувається перемикання теми)
+   Рівень 3: Component  → прив'язка семантики до конкретних елементів
+   ========================================================================== */
+
+:root {
+  /* ---------- Primitive Tokens ---------- */
+
+  /* Палітра: синій */
+  --blue-50: #eff6ff;
+  --blue-300: #93c5fd;
+  --blue-400: #60a5fa;
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+
+  /* Палітра: нейтральні */
+  --neutral-0: #ffffff;
+  --neutral-50: #f8fafc;
+  --neutral-100: #f1f5f9;
+  --neutral-200: #e2e8f0;
+  --neutral-300: #cbd5e1;
+  --neutral-500: #64748b;
+  --neutral-600: #475569;
+  --neutral-700: #334155;
+  --neutral-800: #1e293b;
+  --neutral-900: #0f172a;
+  --neutral-950: #020617;
+
+  /* Палітра: червоний */
+  --red-50: #fef2f2;
+  --red-300: #fca5a5;
+  --red-400: #f87171;
+  --red-600: #dc2626;
+  --red-700: #b91c1c;
+  --red-950: #450a0a;
+
+  /* Палітра: зелений */
+  --green-400: #4ade80;
+  --green-700: #15803d;
+
+  /* Відступи (шкала) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Типографіка */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+
+  /* Радіуси */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Тіні */
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.1);
+  --shadow-md: 0 6px 16px rgb(15 23 42 / 0.16);
+  --shadow-dark-sm: 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-dark-md: 0 6px 16px rgb(0 0 0 / 0.6);
+
+  /* Розміри та обведення */
+  --border-width: 1px;
+  --border-width-strong: 2px;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+  --size-control-min: 44px;
+  --size-icon-lg: 64px;
+  --size-container: 72rem;
+  --size-card-min: 16rem;
+  --size-state-min-height: 22rem;
+  --size-text-max: 36rem;
+  --size-form-max: 24rem;
+  --size-skeleton-title: 20px;
+  --size-skeleton-line: 12px;
+  --size-skeleton-tag: 24px;
+
+  /* Анімація */
+  --duration-fast: 150ms;
+  --duration-shimmer: 1400ms;
+
+  /* ---------- Semantic Tokens (Light — тема за замовчуванням) ---------- */
+  --color-scheme: light;
+
+  --bg-page: var(--neutral-50);
+  --bg-surface: var(--neutral-0);
+  --bg-subtle: var(--neutral-100);
+
+  --text-primary: var(--neutral-900);
+  --text-muted: var(--neutral-600);
+
+  --border-default: var(--neutral-300);
+  --border-subtle: var(--neutral-200);
+
+  --color-primary: var(--blue-600);
+  --color-primary-hover: var(--blue-700);
+  --color-primary-subtle: var(--blue-50);
+  --color-on-primary: var(--neutral-0);
+
+  --color-danger: var(--red-600);
+  --color-danger-hover: var(--red-700);
+  --color-danger-text: var(--red-700);
+  --color-danger-bg: var(--red-50);
+  --color-danger-border: var(--red-300);
+  --color-on-danger: var(--neutral-0);
+
+  --color-success: var(--green-700);
+
+  --color-focus: var(--blue-500);
+  --color-disabled-bg: var(--neutral-200);
+  --color-disabled-text: var(--neutral-500);
+
+  --skeleton-base: var(--neutral-200);
+  --skeleton-shine: var(--neutral-100);
+
+  --elevation-low: var(--shadow-sm);
+  --elevation-high: var(--shadow-md);
+
+  /* ---------- Component Tokens ---------- */
+
+  /* Кнопки */
+  --btn-min-height: var(--size-control-min);
+  --btn-padding-y: var(--space-2);
+  --btn-padding-x: var(--space-4);
+  --btn-radius: var(--radius-md);
+  --btn-font-size: var(--font-size-md);
+  --btn-font-weight: var(--font-weight-medium);
+  --btn-border-width: var(--border-width-strong);
+
+  --btn-primary-bg: var(--color-primary);
+  --btn-primary-bg-hover: var(--color-primary-hover);
+  --btn-primary-text: var(--color-on-primary);
+
+  --btn-secondary-bg: var(--bg-surface);
+  --btn-secondary-bg-hover: var(--color-primary-subtle);
+  --btn-secondary-border: var(--color-primary);
+  --btn-secondary-text: var(--color-primary);
+
+  --btn-danger-bg: var(--color-danger);
+  --btn-danger-bg-hover: var(--color-danger-hover);
+  --btn-danger-text: var(--color-on-danger);
+
+  --btn-disabled-bg: var(--color-disabled-bg);
+  --btn-disabled-text: var(--color-disabled-text);
+
+  /* Поля введення */
+  --input-bg: var(--bg-surface);
+  --input-text: var(--text-primary);
+  --input-placeholder: var(--text-muted);
+  --input-border: var(--border-default);
+  --input-border-hover: var(--text-muted);
+  --input-border-focus: var(--color-primary);
+  --input-border-error: var(--color-danger);
+  --input-radius: var(--radius-md);
+  --input-padding-y: var(--space-2);
+  --input-padding-x: var(--space-3);
+  --input-disabled-bg: var(--color-disabled-bg);
+  --input-disabled-text: var(--color-disabled-text);
+  --input-error-text: var(--color-danger-text);
+
+  /* Картки */
+  --card-bg: var(--bg-surface);
+  --card-border: var(--border-subtle);
+  --card-radius: var(--radius-lg);
+  --card-padding: var(--space-5);
+  --card-shadow: var(--elevation-low);
+  --card-shadow-hover: var(--elevation-high);
+  --card-tag-bg: var(--bg-subtle);
+  --card-tag-text: var(--text-muted);
+}
+
+/* ==========================================================================
+   Темна тема: перевизначаються ЛИШЕ семантичні токени.
+   Component-токени посилаються на семантичні, тому оновлюються автоматично.
+   ========================================================================== */
+:root[data-theme="dark"] {
+  --color-scheme: dark;
+
+  --bg-page: var(--neutral-950);
+  --bg-surface: var(--neutral-900);
+  --bg-subtle: var(--neutral-800);
+
+  --text-primary: var(--neutral-50);
+  --text-muted: var(--neutral-300);
+
+  --border-default: var(--neutral-600);
+  --border-subtle: var(--neutral-700);
+
+  --color-primary: var(--blue-400);
+  --color-primary-hover: var(--blue-300);
+  --color-primary-subtle: var(--neutral-800);
+  --color-on-primary: var(--neutral-950);
+
+  --color-danger: var(--red-400);
+  --color-danger-hover: var(--red-300);
+  --color-danger-text: var(--red-300);
+  --color-danger-bg: var(--red-950);
+  --color-danger-border: var(--red-700);
+  --color-on-danger: var(--neutral-950);
+
+  --color-success: var(--green-400);
+
+  --color-focus: var(--blue-300);
+  --color-disabled-bg: var(--neutral-700);
+  --color-disabled-text: var(--neutral-300);
+
+  --skeleton-base: var(--neutral-700);
+  --skeleton-shine: var(--neutral-600);
+
+  --elevation-low: var(--shadow-dark-sm);
+  --elevation-high: var(--shadow-dark-md);
+}
